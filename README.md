@@ -42,7 +42,7 @@ $ ./build.sh <NEXTEST_VERSION>
 By default, build is done in `/tmp/cargo-nextest-build-<NEXTEST_VERSION>`
 directory (variable `WRKDIR` defined in `build.sh`).
 
-## Prepare a release
+## How to publish a new release
 
 When a new release of cargo-nextest is published:
 
@@ -50,8 +50,8 @@ When a new release of cargo-nextest is published:
    `Cargo.lock` file. If needed, updated them in `build.sh` script.
 2. (Optional) Run `build.sh` on a local OpenBSD-stable host to check if the
    build is OK for this new version.
-3. Run "Manual Build" workflow (`.github/workflows/build.yml`) with new version
-   as input.
-4. Tag the repository with the new version (tag = `major.minor.patch` without a
-   preceding `v`) => the workflow "Build and publish" will build and publish
-   the new release.
+3. Run **Manual Build** workflow (`.github/workflows/build.yml`) with the new
+   version as input, to check if everything is OK.
+4. Create a Git tag corresponding to the new version (tag = `major.minor.patch`
+   without a preceding `v`) and push it to GitHub repository (`git push --tags`)
+=> the workflow **Build and publish** will run for the new release.
