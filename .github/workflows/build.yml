@@ -33,10 +33,6 @@ jobs:
         env:
           INPUTS_VERSION: ${{ inputs.version }}
         run: ci/check_version.sh "${INPUTS_VERSION}"
-      - name: Generate summary
-        env:
-          INPUTS_VERSION: ${{ inputs.version }}
-        run: echo "## Run manual build for cargo-nextest ${INPUTS_VERSION} on OpenBSD" >> $GITHUB_STEP_SUMMARY
 
   build:
     needs: validate-version

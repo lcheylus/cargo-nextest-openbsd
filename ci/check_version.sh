@@ -12,7 +12,7 @@ fi
 VERSION="$1"
 
 if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-	echo "ERROR: '${VERSION}' is not a valid format X.Y.Z (int) for version."
+	echo "::error::'${VERSION}' is not a valid format X.Y.Z (int) for version."
 	exit 1
 else
 	# Get tags from cargo-nextest repository
@@ -22,9 +22,9 @@ else
 
 	# Check if version is a valid tag for cargo-nextest repository
 	if printf '%s\n' "${TAGS}" | grep -Fxq "${VERSION}"; then
-		echo "Build cargo-nextest version ${VERSION} for OpenBSD"
+		echo "::notice::Build cargo-nextest version ${VERSION} for OpenBSD"
 	else
-		echo "ERROR: 'cargo-nextest-${VERSION}' is not a valid tag in cargo-nextest repository (https://github.com/nextest-rs/nextest/tags)"
+		echo "::error::'cargo-nextest-${VERSION}' is not a valid tag in cargo-nextest repository (https://github.com/nextest-rs/nextest/tags)"
 		exit 1
 	fi
 fi
