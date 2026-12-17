@@ -36,7 +36,7 @@ jobs:
 
   build:
     needs: validate-version
-    name: Build cargo-nextest
+    name: Build
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
