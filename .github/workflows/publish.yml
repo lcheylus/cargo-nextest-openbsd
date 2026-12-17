@@ -15,7 +15,22 @@ concurrency:
 permissions: {}
 
 jobs:
+  validate-version:
+    name: Validate version
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout script to check input version
+      - name: Checkout check_version script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          sparse-checkout: |
+            ci/check_version.sh
+          persist-credentials: false
+      - name: Validate input version
+        run: ci/check_version.sh "${GITHUB_REF_NAME}"
+
   build:
+    needs: validate-version
     name: Build cargo-nextest
     runs-on: ubuntu-latest
     outputs:
